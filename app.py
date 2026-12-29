@@ -242,7 +242,7 @@ def main():
     target = f'{days} {unit}' + (' (sementara)' if provisional else '')
     src = 'Excel lokal' if cfg.get('mode', 'local') == 'local' else 'Excel dari SharePoint'
     st.caption(
-        f"Sumber: {src} | Terakhir dibaca: {loaded:%d/%m/%Y %H:%M} WIB | "
+        f"Terakhir dibaca: {loaded:%d/%m/%Y %H:%M} WIB | "
         f"Acuan SLA: {local_date(today)} | Target: {target}"
     )
 
