@@ -228,7 +228,7 @@ def main():
         st.error(str(exc))
         return
     except requests.RequestException:
-        st.error('Koneksi ke sumber Excel gagal. Periksa jaringan dan coba Muat ulang Excel.')
+        st.error('Koneksi ke sumber Excel gagal. Periksa jaringan dan coba REFRESH DATA.')
         return
     except OSError:
         st.error('File Excel tidak dapat dibaca. Periksa lokasi file dan izin akses.')
