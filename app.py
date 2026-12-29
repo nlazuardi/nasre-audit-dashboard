@@ -218,7 +218,7 @@ def main():
         st.error('Konfigurasi secrets tidak dapat dibaca. Periksa sintaks TOML.')
         return
     cfg.setdefault('mode', 'direct' if str(cfg.get('url', '')).strip() else 'local')
-    if st.button('Muat ulang Excel'):
+    if st.button('REFRESH DATA'):
         load_data.clear(cfg)
     try:
         days, workdays, holidays, provisional = sla_config(sla)
@@ -234,7 +234,7 @@ def main():
         st.error('File Excel tidak dapat dibaca. Periksa lokasi file dan izin akses.')
         return
     if raw.empty:
-        st.info('Sheet tidak berisi baris permintaan bernomor. Tambahkan permintaan ke workbook lalu muat ulang.')
+        st.info('Sheet tidak berisi baris permintaan bernomor. Tambahkan permintaan ke workbook lalu refresh.')
         return
     today = datetime.now(JAKARTA).date()
     view, states, fractions, pics = annotate(raw, epoch, today, days, workdays, holidays)
