@@ -1,0 +1,7 @@
+streamlit>=1.52,<2
+pandas>=2.2,<3
+openpyxl>=3.1,<4
+msoffcrypto-tool>=5.4,<6
+msal>=1.31,<2
+requests>=2.32,<3
+tzdata
