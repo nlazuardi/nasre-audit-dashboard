@@ -218,7 +218,7 @@ def main():
         st.error('Konfigurasi secrets tidak dapat dibaca. Periksa sintaks TOML.')
         return
     cfg.setdefault('mode', 'direct' if str(cfg.get('url', '')).strip() else 'local')
-    if st.button('REFRESH DATA'):
+    if st.button('Refresh Data'):
         load_data.clear(cfg)
     try:
         days, workdays, holidays, provisional = sla_config(sla)
