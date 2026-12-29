@@ -241,8 +241,14 @@ def main():
     unit = 'hari kerja' if workdays else 'hari kalender'
     target = f'{days} {unit}' + (' (sementara)' if provisional else '')
     src = 'Excel lokal' if cfg.get('mode', 'local') == 'local' else 'Excel dari SharePoint'
-    st.caption(f'{src} · Dibaca {loaded:%d/%m/%Y %H:%M} WIB · Tanggal acuan SLA {local_date(today)} · Target {target}')
-    overview, queue, record = st.tabs(['Ringkasan', 'Pending', 'Detail Permintaan'])
+    st.caption(
+        f"Sumber: {src} | Terakhir dibaca: {loaded:%d/%m/%Y %H:%M} WIB | "
+        f"Acuan SLA: {local_date(today)} | Target: {target}"
+    )
+
+    overview, queue, record = st.tabs(
+        ["Ringkasan", "Pending", "Detail Permintaan"]
+    )
     with overview:
         ringkasan(view, states, fractions, pics, target)
     with queue:
