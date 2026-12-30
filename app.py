@@ -1,3 +1,4 @@
+from hmac import compare_digest
 from datetime import date, datetime
 from html import escape
 from urllib.parse import urlsplit
@@ -19,6 +20,35 @@ JAKARTA = ZoneInfo('Asia/Jakarta')
 COLORS = ['#24564B', '#955824', '#686861', '#5F5969']
 
 st.set_page_config(page_title='Monitoring Audit Nasre', layout='wide')
+try:
+    dashboard_password = st.secrets["dashboard_access"]["password"]
+except (StreamlitSecretNotFoundError, KeyError):
+    st.error("Password dashboard belum diatur di Secrets.")
+    st.stop()
+
+if not isinstance(dashboard_password, str) or not dashboard_password.strip():
+    st.error("Isi password dashboard di Secrets.")
+    st.stop()
+
+if not st.session_state.get("dashboard_authenticated", False):
+    st.title("Masuk ke dashboard Audit Nasre")
+
+    with st.form("dashboard_login", clear_on_submit=True):
+        entered_password = st.text_input("Password dashboard", type="password")
+        submitted = st.form_submit_button("Masuk")
+
+    if submitted:
+        if compare_digest(entered_password.encode("utf-8"), dashboard_password.encode("utf-8")):
+            st.session_state["dashboard_authenticated"] = True
+            st.rerun()
+
+        st.error("Password salah. Coba lagi.")
+
+    st.stop()
+
+if st.sidebar.button("Keluar"):
+    st.session_state.pop("dashboard_authenticated", None)
+    st.rerun()
 st.html('''<style>
 .stMain .stMainBlockContainer{max-width:77rem;padding-top:calc(4rem + env(safe-area-inset-top));padding-bottom:3rem}
 .audit-title{padding:.35rem 0 .9rem;border-bottom:1px solid #a7a197}
