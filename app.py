@@ -151,11 +151,25 @@ def ringkasan(view, states, fractions, pics, target):
 
 def table_frame(frame, fractions):
     rendered = frame.copy()
+
     for col in rendered.columns:
         if col not in (PCT, AGE, LEFT):
-            rendered[col] = rendered[col].map(lambda value: '' if value is None else local_date(value) if isinstance(value, date) else str(value))
-    rendered[PCT] = [f'{number(fractions.at[idx] * 100)}%' if pd.notna(fractions.at[idx]) else '' if value is None else str(value) for idx, value in frame[PCT].items()]
-        ideal = "Ideal Realisasi Pemenuhan"
+            rendered[col] = rendered[col].map(
+                lambda value: ""
+                if value is None
+                else local_date(value)
+                if isinstance(value, date)
+                else str(value)
+            )
+
+    rendered[PCT] = [
+        f"{number(fractions.at[idx] * 100)}%"
+        if pd.notna(fractions.at[idx])
+        else "" if value is None else str(value)
+        for idx, value in frame[PCT].items()
+    ]
+
+    ideal = "Ideal Realisasi Pemenuhan"
     if ideal in frame.columns:
         rendered[ideal] = [
             f"{value:.0%}"
@@ -165,6 +179,7 @@ def table_frame(frame, fractions):
             else display_value
             for value, display_value in zip(frame[ideal], rendered[ideal])
         ]
+
     return rendered
 
 
